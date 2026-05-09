@@ -171,6 +171,7 @@ import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { createOrder } from '@/api'
 import { useRouter } from 'vue-router'
+import { Plus, Promotion } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const loading = ref(false)

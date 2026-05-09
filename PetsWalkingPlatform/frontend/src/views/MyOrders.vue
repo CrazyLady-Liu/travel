@@ -19,7 +19,7 @@
                   <div class="order-header">
                     <div class="pet-info">
                       <div class="pet-avatar" :style="{ background: getPetColor(order.petType) }">
-                        <el-icon :size="28" color="#fff"><Pets /></el-icon>
+                        <el-icon :size="28" color="#fff"><UserFilled /></el-icon>
                       </div>
                       <div class="pet-details">
                         <h3>{{ order.petName }}</h3>
@@ -89,7 +89,7 @@
                   <div class="order-header">
                     <div class="pet-info">
                       <div class="pet-avatar" :style="{ background: getPetColor(order.petType) }">
-                        <el-icon :size="28" color="#fff"><Pets /></el-icon>
+                        <el-icon :size="28" color="#fff"><UserFilled /></el-icon>
                       </div>
                       <div class="pet-details">
                         <h3>{{ order.petName }}</h3>
@@ -138,6 +138,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getMyPublishedOrders, getMyTakenOrders, completeOrder, cancelOrder } from '@/api'
+import { Document, User, UserFilled } from '@element-plus/icons-vue'
 
 const activeTab = ref('published')
 const loading = ref(false)

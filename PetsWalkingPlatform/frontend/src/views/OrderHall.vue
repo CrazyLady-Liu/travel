@@ -87,7 +87,7 @@ import { ref, onMounted, h } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getPendingOrders, takeOrder } from '@/api'
 import { useRouter } from 'vue-router'
-import { Pets, Guide, Position } from '@element-plus/icons-vue'
+import { UserFilled, Guide, Position, Refresh, Tickets, Calendar, Clock, Location, User } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const loading = ref(false)
@@ -106,7 +106,7 @@ const getPetColor = (type) => {
 const getPetIcon = (type) => {
   if (type === '狗') return h(Guide)
   if (type === '猫' || type === '猫咪') return h(Position)
-  return h(Pets)
+  return h(UserFilled)
 }
 
 const loadOrders = async () => {

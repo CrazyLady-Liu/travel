@@ -92,7 +92,7 @@
     <el-card class="pets-card" shadow="never" style="margin-top: 24px">
       <template #header>
         <div class="card-header">
-          <el-icon :size="26" color="#ff9800"><Pets /></el-icon>
+          <el-icon :size="26" color="#ff9800"><UserFilled /></el-icon>
           <span class="title">我的宠物</span>
           <el-button type="primary" size="small" @click="showAddPetDialog = true" style="background: #ff9800">
             <el-icon><Plus /></el-icon>
@@ -108,7 +108,7 @@
           <el-card class="pet-card" shadow="hover">
             <div class="pet-header">
               <div class="pet-avatar">
-                <el-icon :size="36" color="#fff"><Pets /></el-icon>
+                <el-icon :size="36" color="#fff"><UserFilled /></el-icon>
               </div>
               <div class="pet-info">
                 <h3>{{ pet.petName }}</h3>
@@ -185,6 +185,7 @@ import { ref, onMounted, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getProfile, updateProfile, getMyPets, createPet } from '@/api'
 import { useUserStore } from '@/stores/user'
+import { UserFilled, Setting, Check, Plus } from '@element-plus/icons-vue'
 
 const userStore = useUserStore()
 

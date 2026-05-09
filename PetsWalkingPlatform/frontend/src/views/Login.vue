@@ -3,7 +3,7 @@
     <div class="login-card">
       <div class="login-header">
         <div class="logo-icon">
-          <el-icon :size="72" color="#66bb6a"><Pets /></el-icon>
+          <el-icon :size="72" color="#66bb6a"><UserFilled /></el-icon>
         </div>
         <h1>宠物遛弯</h1>
         <p>专业宠物服务平台 · 让爱宠无忧出行</p>
@@ -108,6 +108,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { login, register } from '@/api'
 import { useUserStore } from '@/stores/user'
+import { UserFilled, InfoFilled, Phone, Lock, User } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const userStore = useUserStore()

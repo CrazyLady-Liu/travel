@@ -3,7 +3,7 @@
     <el-header class="header">
       <div class="header-content">
         <div class="logo-section">
-          <el-icon :size="40" color="#66bb6a"><Pets /></el-icon>
+          <el-icon :size="40" color="#66bb6a"><UserFilled /></el-icon>
           <h1 class="title">宠物遛弯</h1>
           <span class="subtitle">专业宠物服务平台</span>
         </div>
@@ -54,6 +54,7 @@
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { UserFilled, Tickets, Plus, Document, User, SwitchButton } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const route = useRoute()
