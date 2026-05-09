@@ -1,92 +1,97 @@
 import request from '@/utils/request'
 
-export const authApi = {
-  login(data) {
-    return request({
-      url: '/auth/login',
-      method: 'post',
-      data
-    })
-  },
-  sendCode(data) {
-    return request({
-      url: '/auth/send-code',
-      method: 'post',
-      data
-    })
-  },
-  getUserInfo() {
-    return request({
-      url: '/auth/user-info',
-      method: 'get'
-    })
-  }
+export function login(data) {
+  return request({
+    url: '/api/auth/login',
+    method: 'post',
+    data
+  })
 }
 
-export const overtimeApi = {
-  getList(params) {
-    return request({
-      url: '/overtime/list',
-      method: 'get',
-      params
-    })
-  },
-  getApprovedList() {
-    return request({
-      url: '/overtime/approved',
-      method: 'get'
-    })
-  },
-  getDetail(id) {
-    return request({
-      url: `/overtime/${id}`,
-      method: 'get'
-    })
-  },
-  create(data) {
-    return request({
-      url: '/overtime/create',
-      method: 'post',
-      data
-    })
-  }
+export function register(data) {
+  return request({
+    url: '/api/auth/register',
+    method: 'post',
+    data
+  })
 }
 
-export const reimbursementApi = {
-  getList(params) {
-    return request({
-      url: '/reimbursement/list',
-      method: 'get',
-      params
-    })
-  },
-  getDetail(id) {
-    return request({
-      url: `/reimbursement/${id}`,
-      method: 'get'
-    })
-  },
-  create(data) {
-    return request({
-      url: '/reimbursement/create',
-      method: 'post',
-      data
-    })
-  },
-  upload(id, formData) {
-    return request({
-      url: `/reimbursement/${id}/upload`,
-      method: 'post',
-      data: formData,
-      headers: {
-        'Content-Type': 'multipart/form-data'
-      }
-    })
-  },
-  cancel(id) {
-    return request({
-      url: `/reimbursement/${id}/cancel`,
-      method: 'post'
-    })
-  }
+export function createOrder(data) {
+  return request({
+    url: '/api/orders',
+    method: 'post',
+    data
+  })
+}
+
+export function getUserOrders() {
+  return request({
+    url: '/api/orders',
+    method: 'get'
+  })
+}
+
+export function cancelOrder(id) {
+  return request({
+    url: `/api/orders/${id}/cancel`,
+    method: 'post'
+  })
+}
+
+export function getMessages() {
+  return request({
+    url: '/api/messages',
+    method: 'get'
+  })
+}
+
+export function getUnreadCount() {
+  return request({
+    url: '/api/messages/unread-count',
+    method: 'get'
+  })
+}
+
+export function markAsRead(id) {
+  return request({
+    url: `/api/messages/${id}/read`,
+    method: 'post'
+  })
+}
+
+export function getAllOrders() {
+  return request({
+    url: '/api/orders/admin/all',
+    method: 'get'
+  })
+}
+
+export function updateOrderPrice(id, data) {
+  return request({
+    url: `/api/orders/admin/${id}/price`,
+    method: 'post',
+    data
+  })
+}
+
+export function schedulePickup(id, data) {
+  return request({
+    url: `/api/orders/admin/${id}/pickup`,
+    method: 'post',
+    data
+  })
+}
+
+export function markAsPickedUp(id) {
+  return request({
+    url: `/api/orders/admin/${id}/picked-up`,
+    method: 'post'
+  })
+}
+
+export function completeOrder(id) {
+  return request({
+    url: `/api/orders/admin/${id}/complete`,
+    method: 'post'
+  })
 }

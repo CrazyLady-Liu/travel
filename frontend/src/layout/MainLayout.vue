@@ -1,105 +1,102 @@
 <template>
-  <el-container class="layout-container">
-    <el-header class="layout-header">
-      <div class="header-left">
-        <h2>员工加班打车报销系统</h2>
-      </div>
-      <div class="header-right">
-        <span>欢迎，{{ userStore.user?.name || userStore.user?.employeeNo }}</span>
-        <el-button type="text" @click="handleLogout">退出</el-button>
+  <el-container class="layout">
+    <el-header>
+      <div class="header-content">
+        <div class="logo">🧸 毛绒玩具回收平台</div>
+        <el-menu
+          :default-active="activeMenu"
+          mode="horizontal"
+          :ellipsis="false"
+          router
+        >
+          <el-menu-item index="/">首页</el-menu-item>
+          <el-menu-item index="/create-order">创建订单</el-menu-item>
+          <el-menu-item index="/orders">我的订单</el-menu-item>
+          <el-menu-item index="/messages">
+            消息通知
+            <el-badge v-if="unreadCount > 0" :value="unreadCount" class="badge" />
+          </el-menu-item>
+          <el-menu-item v-if="isAdmin" index="/admin">管理后台</el-menu-item>
+        </el-menu>
+        <div class="user-info">
+          <span>{{ userStore.userInfo?.username }}</span>
+          <el-button type="text" @click="handleLogout">退出</el-button>
+        </div>
       </div>
     </el-header>
-    <el-container>
-      <el-aside width="200px">
-        <el-menu
-          :default-active="$route.path"
-          router
-          class="el-menu-vertical"
-          background-color="#545c64"
-          text-color="#fff"
-          active-text-color="#ffd04b"
-        >
-          <el-menu-item index="/overtime">
-            <el-icon><Document /></el-icon>
-            <span>加班记录</span>
-          </el-menu-item>
-          <el-menu-item index="/reimbursement">
-            <el-icon><Tickets /></el-icon>
-            <span>报销申请</span>
-          </el-menu-item>
-        </el-menu>
-      </el-aside>
-      <el-main class="layout-main">
-        <router-view />
-      </el-main>
-    </el-container>
+    <el-main>
+      <router-view />
+    </el-main>
   </el-container>
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
-import { authApi } from '@/api'
-import { Document, Tickets } from '@element-plus/icons-vue'
-import { ElMessage } from 'element-plus'
+import { getUnreadCount } from '@/api'
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
 
-const fetchUserInfo = async () => {
+const activeMenu = computed(() => route.path)
+const isAdmin = computed(() => userStore.isAdmin())
+const unreadCount = ref(0)
+
+const loadUnreadCount = async () => {
   try {
-    const res = await authApi.getUserInfo()
-    userStore.setUser(res.data)
-  } catch (error) {
-    console.error('获取用户信息失败', error)
+    const res = await getUnreadCount()
+    unreadCount.value = res.data
+  } catch (e) {
+    console.error(e)
   }
 }
 
 const handleLogout = () => {
   userStore.logout()
   router.push('/login')
-  ElMessage.success('退出成功')
 }
 
 onMounted(() => {
-  if (!userStore.user) {
-    fetchUserInfo()
-  }
+  loadUnreadCount()
+  setInterval(loadUnreadCount, 30000)
 })
 </script>
 
 <style scoped>
-.layout-container {
-  height: 100vh;
+.layout {
+  min-height: 100vh;
 }
-
-.layout-header {
-  background-color: #409eff;
-  color: white;
+.el-header {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0;
+}
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
+  height: 100%;
 }
-
-.header-left h2 {
-  margin: 0;
+.logo {
   font-size: 20px;
+  font-weight: bold;
+  margin-right: 40px;
 }
-
-.header-right {
+.user-info {
+  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
-
-.header-right .el-button {
-  color: white;
+.el-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
-
-.layout-main {
-  background-color: #f0f2f5;
-  padding: 20px;
+.badge {
+  margin-left: 8px;
 }
 </style>

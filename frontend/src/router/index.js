@@ -1,40 +1,49 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/stores/user'
+import MainLayout from '@/layout/MainLayout.vue'
+import Login from '@/views/Login.vue'
+import Home from '@/views/Home.vue'
+import CreateOrder from '@/views/CreateOrder.vue'
+import OrderList from '@/views/OrderList.vue'
+import Messages from '@/views/Messages.vue'
+import Admin from '@/views/Admin.vue'
 
 const routes = [
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/Login.vue')
+    component: Login
   },
   {
     path: '/',
-    component: () => import('@/layout/MainLayout.vue'),
-    redirect: '/overtime',
+    component: MainLayout,
+    redirect: '/',
     children: [
       {
-        path: 'overtime',
-        name: 'Overtime',
-        component: () => import('@/views/OvertimeList.vue')
+        path: '/',
+        name: 'Home',
+        component: Home
       },
       {
-        path: 'overtime/create',
-        name: 'OvertimeCreate',
-        component: () => import('@/views/OvertimeCreate.vue')
+        path: '/create-order',
+        name: 'CreateOrder',
+        component: CreateOrder
       },
       {
-        path: 'reimbursement',
-        name: 'Reimbursement',
-        component: () => import('@/views/ReimbursementList.vue')
+        path: '/orders',
+        name: 'OrderList',
+        component: OrderList
       },
       {
-        path: 'reimbursement/create',
-        name: 'ReimbursementCreate',
-        component: () => import('@/views/ReimbursementCreate.vue')
+        path: '/messages',
+        name: 'Messages',
+        component: Messages
       },
       {
-        path: 'reimbursement/:id',
-        name: 'ReimbursementDetail',
-        component: () => import('@/views/ReimbursementDetail.vue')
+        path: '/admin',
+        name: 'Admin',
+        component: Admin,
+        meta: { requiresAdmin: true }
       }
     ]
   }
@@ -46,10 +55,11 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  const token = localStorage.getItem('token')
-  if (to.path !== '/login' && !token) {
+  const userStore = useUserStore()
+  
+  if (to.path !== '/login' && !userStore.token) {
     next('/login')
-  } else if (to.path === '/login' && token) {
+  } else if (to.meta.requiresAdmin && !userStore.isAdmin()) {
     next('/')
   } else {
     next()

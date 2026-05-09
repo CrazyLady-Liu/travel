@@ -3,35 +3,34 @@ import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
 
 const request = axios.create({
-  baseURL: '/api',
-  timeout: 10000
+  baseURL: 'http://localhost:8080',
+  timeout: 5000
 })
 
 request.interceptors.request.use(
-  (config) => {
+  config => {
     const userStore = useUserStore()
     if (userStore.token) {
       config.headers.Authorization = `Bearer ${userStore.token}`
     }
     return config
   },
-  (error) => {
+  error => {
     return Promise.reject(error)
   }
 )
 
 request.interceptors.response.use(
-  (response) => {
+  response => {
     const res = response.data
-    if (res.code === 200) {
-      return res
-    } else {
-      ElMessage.error(res.message || '请求失败')
-      return Promise.reject(new Error(res.message || '请求失败'))
+    if (res.code !== 200) {
+      ElMessage.error(res.message || 'Error')
+      return Promise.reject(new Error(res.message || 'Error'))
     }
+    return res
   },
-  (error) => {
-    ElMessage.error(error.message || '网络错误')
+  error => {
+    ElMessage.error(error.message || 'Error')
     return Promise.reject(error)
   }
 )

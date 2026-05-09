@@ -1,39 +1,18 @@
-server:
-  port: 8080
-
 spring:
   application:
-    name: reimbursement-system
+    name: plush-toy-recycling
   datasource:
-    driver-class-name: org.h2.Driver
-    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
     username: sa
     password: 
   h2:
     console:
       enabled: true
-      path: /h2-console
   sql:
     init:
-      mode: never
-  http:
-    encoding:
-      charset: UTF-8
-      enabled: true
-      force: true
-  servlet:
-    multipart:
-      max-file-size: 10MB
-      max-request-size: 10MB
-
+      mode: always
+      schema-locations: classpath:schema.sql
 mybatis:
-  mapper-locations: classpath:mapper/*.xml
   configuration:
     map-underscore-to-camel-case: true
-
-jwt:
-  secret: reimbursement-system-secret-key-2024
-  expiration: 86400000
-
-file:
-  upload-path: ./uploads/receipts/

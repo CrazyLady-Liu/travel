@@ -1,68 +1,65 @@
 package com.example.reimbursement.service;
 
-import com.example.reimbursement.dto.Result;
 import com.example.reimbursement.entity.User;
 import com.example.reimbursement.mapper.UserMapper;
 import com.example.reimbursement.util.JwtUtil;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import java.util.HashMap;
 import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 public class AuthService {
-    private final UserMapper userMapper;
-    private final JwtUtil jwtUtil;
+    @Autowired
+    private UserMapper userMapper;
 
-    public Result<Map<String, Object>> login(String account, String code) {
-        User user;
-        if (account.matches("^1[3-9]\\d{9}$")) {
-            user = userMapper.selectByPhone(account);
-        } else {
-            user = userMapper.selectByEmployeeNo(account);
-        }
+    @Autowired
+    private JwtUtil jwtUtil;
 
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    public Map<String, Object> login(String username, String password) {
+        User user = userMapper.selectByUsername(username);
         if (user == null) {
-            return Result.error("用户不存在");
+            throw new RuntimeException("用户不存在");
         }
-
-        if (code == null || code.isEmpty() || !code.matches("^\\d{6}$")) {
-            return Result.error("验证码错误");
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new RuntimeException("密码错误");
         }
-
-        String token = jwtUtil.generateToken(user.getId(), user.getName());
-
-        Map<String, Object> data = new HashMap<>();
-        data.put("token", token);
-        data.put("user", getUserInfoWithoutPassword(user));
-
-        return Result.success("登录成功", data);
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername(), user.getRole());
+        Map<String, Object> result = new HashMap<>();
+        result.put("token", token);
+        result.put("user", toUserDTO(user));
+        return result;
     }
 
-    public Result<String> sendCode(String phone) {
-        return Result.success("验证码已发送（测试环境使用任意6位数字）");
-    }
-
-    public Result<User> getUserInfo(Long userId) {
-        User user = userMapper.selectById(userId);
-        if (user == null) {
-            return Result.error("用户不存在");
+    public Map<String, Object> register(String username, String password, String phone, String address) {
+        if (userMapper.selectByUsername(username) != null) {
+            throw new RuntimeException("用户名已存在");
         }
-        return Result.success(getUserInfoWithoutPassword(user));
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setPhone(phone);
+        user.setAddress(address);
+        user.setRole("USER");
+        userMapper.insert(user);
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername(), user.getRole());
+        Map<String, Object> result = new HashMap<>();
+        result.put("token", token);
+        result.put("user", toUserDTO(user));
+        return result;
     }
 
-    private User getUserInfoWithoutPassword(User user) {
-        User safeUser = new User();
-        safeUser.setId(user.getId());
-        safeUser.setEmployeeNo(user.getEmployeeNo());
-        safeUser.setName(user.getName());
-        safeUser.setPhone(user.getPhone());
-        safeUser.setDepartment(user.getDepartment());
-        safeUser.setPosition(user.getPosition());
-        safeUser.setRole(user.getRole());
-        safeUser.setCreatedAt(user.getCreatedAt());
-        safeUser.setUpdatedAt(user.getUpdatedAt());
-        return safeUser;
+    private Map<String, Object> toUserDTO(User user) {
+        Map<String, Object> dto = new HashMap<>();
+        dto.put("id", user.getId());
+        dto.put("username", user.getUsername());
+        dto.put("phone", user.getPhone());
+        dto.put("address", user.getAddress());
+        dto.put("role", user.getRole());
+        return dto;
     }
 }

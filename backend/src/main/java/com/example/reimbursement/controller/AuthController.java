@@ -1,39 +1,41 @@
 package com.example.reimbursement.controller;
 
 import com.example.reimbursement.dto.Result;
-import com.example.reimbursement.entity.User;
 import com.example.reimbursement.service.AuthService;
-import com.example.reimbursement.util.JwtUtil;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class AuthController {
-    private final AuthService authService;
-    private final JwtUtil jwtUtil;
+    @Autowired
+    private AuthService authService;
 
     @PostMapping("/login")
     public Result<Map<String, Object>> login(@RequestBody Map<String, String> request) {
-        String account = request.get("account");
-        String code = request.get("code");
-        return authService.login(account, code);
-    }
-
-    @PostMapping("/send-code")
-    public Result<String> sendCode(@RequestBody Map<String, String> request) {
-        String phone = request.get("phone");
-        return authService.sendCode(phone);
-    }
-
-    @GetMapping("/user-info")
-    public Result<User> getUserInfo(@RequestHeader("Authorization") String token) {
-        if (token.startsWith("Bearer ")) {
-            token = token.substring(7);
+        try {
+            Map<String, Object> result = authService.login(request.get("username"), request.get("password"));
+            return Result.success(result);
+        } catch (Exception e) {
+            return Result.error(e.getMessage());
         }
-        Long userId = jwtUtil.getUserIdFromToken(token);
-        return authService.getUserInfo(userId);
+    }
+
+    @PostMapping("/register")
+    public Result<Map<String, Object>> register(@RequestBody Map<String, String> request) {
+        try {
+            Map<String, Object> result = authService.register(
+                request.get("username"),
+                request.get("password"),
+                request.get("phone"),
+                request.get("address")
+            );
+            return Result.success(result);
+        } catch (Exception e) {
+            return Result.error(e.getMessage());
+        }
     }
 }

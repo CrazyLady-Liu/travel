@@ -1,81 +1,93 @@
 <template>
   <div class="login-container">
     <el-card class="login-card">
-      <template #header>
-        <h2>员工加班打车报销系统</h2>
-      </template>
-      <el-form :model="loginForm" label-width="80px">
-        <el-form-item label="账号">
-          <el-input v-model="loginForm.account" placeholder="请输入工号或手机号" />
-        </el-form-item>
-        <el-form-item label="验证码">
-          <el-input v-model="loginForm.code" placeholder="请输入6位验证码" style="width: 200px; margin-right: 10px;" />
-          <el-button @click="handleSendCode" :disabled="countdown > 0">
-            {{ countdown > 0 ? `${countdown}s后重发` : '发送验证码' }}
-          </el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleLogin" style="width: 100%;">登录</el-button>
-        </el-form-item>
-      </el-form>
-      <div class="tips">
-        <p>测试账号：001 / 002 / 003</p>
-        <p>验证码：任意6位数字</p>
+      <h2>毛绒玩具回收平台</h2>
+      <el-tabs v-model="activeTab">
+        <el-tab-pane label="登录" name="login">
+          <el-form :model="loginForm" label-width="80px">
+            <el-form-item label="用户名">
+              <el-input v-model="loginForm.username" />
+            </el-form-item>
+            <el-form-item label="密码">
+              <el-input v-model="loginForm.password" type="password" @keyup.enter="handleLogin" />
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="handleLogin" style="width: 100%">登录</el-button>
+            </el-form-item>
+          </el-form>
+        </el-tab-pane>
+        <el-tab-pane label="注册" name="register">
+          <el-form :model="registerForm" label-width="80px">
+            <el-form-item label="用户名">
+              <el-input v-model="registerForm.username" />
+            </el-form-item>
+            <el-form-item label="密码">
+              <el-input v-model="registerForm.password" type="password" />
+            </el-form-item>
+            <el-form-item label="手机号">
+              <el-input v-model="registerForm.phone" />
+            </el-form-item>
+            <el-form-item label="地址">
+              <el-input v-model="registerForm.address" />
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="handleRegister" style="width: 100%">注册</el-button>
+            </el-form-item>
+          </el-form>
+        </el-tab-pane>
+      </el-tabs>
+      <div class="test-accounts">
+        <p>测试账号:</p>
+        <p>普通用户: user / 123456</p>
+        <p>管理员: admin / admin123</p>
       </div>
     </el-card>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { authApi } from '@/api'
-import { useUserStore } from '@/stores/user'
 import { ElMessage } from 'element-plus'
+import { login, register } from '@/api'
+import { useUserStore } from '@/stores/user'
 
 const router = useRouter()
 const userStore = useUserStore()
 
-const loginForm = reactive({
-  account: '',
-  code: ''
+const activeTab = ref('login')
+const loginForm = ref({
+  username: '',
+  password: ''
+})
+const registerForm = ref({
+  username: '',
+  password: '',
+  phone: '',
+  address: ''
 })
 
-const countdown = ref(0)
-
-const handleSendCode = async () => {
-  if (!loginForm.account) {
-    ElMessage.warning('请先输入账号')
-    return
-  }
+const handleLogin = async () => {
   try {
-    await authApi.sendCode({ phone: loginForm.account })
-    ElMessage.success('验证码已发送（测试环境使用任意6位数字）')
-    countdown.value = 60
-    const timer = setInterval(() => {
-      countdown.value--
-      if (countdown.value <= 0) {
-        clearInterval(timer)
-      }
-    }, 1000)
-  } catch (error) {
-    console.error('发送验证码失败', error)
+    const res = await login(loginForm.value)
+    userStore.setToken(res.data.token)
+    userStore.setUserInfo(res.data.user)
+    ElMessage.success('登录成功')
+    router.push('/')
+  } catch (e) {
+    console.error(e)
   }
 }
 
-const handleLogin = async () => {
-  if (!loginForm.account || !loginForm.code) {
-    ElMessage.warning('请填写完整信息')
-    return
-  }
+const handleRegister = async () => {
   try {
-    const res = await authApi.login(loginForm)
+    const res = await register(registerForm.value)
     userStore.setToken(res.data.token)
-    userStore.setUser(res.data.user)
-    ElMessage.success('登录成功')
+    userStore.setUserInfo(res.data.user)
+    ElMessage.success('注册成功')
     router.push('/')
-  } catch (error) {
-    console.error('登录失败', error)
+  } catch (e) {
+    console.error(e)
   }
 }
 </script>
@@ -85,29 +97,22 @@ const handleLogin = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
-
 .login-card {
-  width: 450px;
+  width: 400px;
 }
-
 .login-card h2 {
   text-align: center;
-  margin: 0;
+  margin-bottom: 20px;
 }
-
-.tips {
+.test-accounts {
   margin-top: 20px;
   padding: 10px;
-  background-color: #f5f7fa;
+  background: #f5f7fa;
   border-radius: 4px;
   font-size: 12px;
-  color: #909399;
-}
-
-.tips p {
-  margin: 5px 0;
+  color: #606266;
 }
 </style>
