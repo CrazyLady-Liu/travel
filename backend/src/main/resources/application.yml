@@ -16,3 +16,6 @@ spring:
 mybatis:
   configuration:
     map-underscore-to-camel-case: true
+jwt:
+  secret: plush-toy-recycling-secret-key-2024-very-secure-and-long-enough
+  expiration: 86400000
