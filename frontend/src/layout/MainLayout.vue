@@ -2,7 +2,7 @@
   <el-container class="layout">
     <el-header>
       <div class="header-content">
-        <div class="logo">🏥 医疗预约系统</div>
+        <div class="logo">🐾 遛狗接单</div>
         <el-menu
           :default-active="activeMenu"
           mode="horizontal"
@@ -10,19 +10,14 @@
           router
           class="nav-menu"
         >
-          <el-menu-item index="/appointment">预约挂号</el-menu-item>
-          <el-menu-item index="/appointments">我的预约</el-menu-item>
+          <el-menu-item index="/hall">接单大厅</el-menu-item>
+          <el-menu-item index="/publish">发布订单</el-menu-item>
+          <el-menu-item index="/my-orders">我的订单</el-menu-item>
+          <el-menu-item index="/notifications">消息通知</el-menu-item>
           <el-menu-item index="/profile">个人中心</el-menu-item>
-          <template v-if="userStore.isAdmin()">
-            <el-menu-item index="/doctor-manage">医生管理</el-menu-item>
-            <el-menu-item index="/data-manage">数据管理</el-menu-item>
-          </template>
         </el-menu>
         <div class="user-info">
-          <span class="user-name">{{ userStore.userInfo?.name }}</span>
-          <el-tag :type="userStore.isAdmin() ? 'danger' : 'primary'" size="small">
-            {{ userStore.isAdmin() ? '管理员' : '普通用户' }}
-          </el-tag>
+          <span class="user-name">{{ userStore.userInfo?.nickname || userStore.userInfo?.phone }}</span>
           <el-button type="text" @click="handleLogout">退出</el-button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <el-card class="login-card">
-      <h2>医疗预约系统</h2>
+      <h2>🐾 遛狗接单</h2>
       <el-tabs v-model="activeTab" class="login-tabs">
         <el-tab-pane label="登录" name="login">
           <el-form :model="loginForm" label-width="80px">
@@ -24,11 +24,8 @@
             <el-form-item label="密码">
               <el-input v-model="registerForm.password" type="password" placeholder="请输入密码" />
             </el-form-item>
-            <el-form-item label="姓名">
-              <el-input v-model="registerForm.name" placeholder="请输入姓名" />
-            </el-form-item>
-            <el-form-item label="身份证号">
-              <el-input v-model="registerForm.idCard" placeholder="请输入身份证号" />
+            <el-form-item label="昵称">
+              <el-input v-model="registerForm.nickname" placeholder="请输入昵称" />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" @click="handleRegister" style="width: 100%" :loading="loading">注册</el-button>
@@ -38,8 +35,8 @@
       </el-tabs>
       <div class="test-accounts">
         <p>测试账号:</p>
-        <p>普通用户: 13800138000 / 123456</p>
-        <p>管理员: 13800138001 / 123456</p>
+        <p>13800138000 / 123456</p>
+        <p>13800138001 / 123456</p>
       </div>
     </el-card>
   </div>
@@ -65,8 +62,7 @@ const loginForm = ref({
 const registerForm = ref({
   phone: '',
   password: '',
-  name: '',
-  idCard: ''
+  nickname: ''
 })
 
 const handleLogin = async () => {
@@ -89,7 +85,7 @@ const handleLogin = async () => {
 }
 
 const handleRegister = async () => {
-  if (!registerForm.value.phone || !registerForm.value.password || !registerForm.value.name) {
+  if (!registerForm.value.phone || !registerForm.value.password || !registerForm.value.nickname) {
     ElMessage.warning('请填写完整信息')
     return
   }

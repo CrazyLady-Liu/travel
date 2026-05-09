@@ -10,16 +10,17 @@
         <el-form-item label="手机号">
           <el-input v-model="profileForm.phone" disabled />
         </el-form-item>
-        <el-form-item label="姓名">
-          <el-input v-model="profileForm.name" />
+        <el-form-item label="昵称">
+          <el-input v-model="profileForm.nickname" placeholder="请输入昵称" />
         </el-form-item>
-        <el-form-item label="身份证号">
-          <el-input v-model="profileForm.idCard" />
+        <el-form-item label="性别">
+          <el-select v-model="profileForm.gender" placeholder="请选择性别" style="width: 100%">
+            <el-option label="男" value="男" />
+            <el-option label="女" value="女" />
+          </el-select>
         </el-form-item>
-        <el-form-item label="角色">
-          <el-tag :type="profileForm.role === 'ADMIN' ? 'danger' : 'primary'">
-            {{ profileForm.role === 'ADMIN' ? '管理员' : '普通用户' }}
-          </el-tag>
+        <el-form-item label="地址">
+          <el-input v-model="profileForm.address" placeholder="请输入地址" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleUpdate" :loading="loading">保存修改</el-button>
@@ -40,9 +41,9 @@ const loading = ref(false)
 
 const profileForm = ref({
   phone: '',
-  name: '',
-  idCard: '',
-  role: ''
+  nickname: '',
+  gender: '',
+  address: ''
 })
 
 const loadProfile = async () => {
@@ -58,8 +59,9 @@ const handleUpdate = async () => {
   loading.value = true
   try {
     const res = await updateProfile({
-      name: profileForm.value.name,
-      idCard: profileForm.value.idCard
+      nickname: profileForm.value.nickname,
+      gender: profileForm.value.gender,
+      address: profileForm.value.address
     })
     userStore.setUserInfo(res.data)
     ElMessage.success('修改成功')

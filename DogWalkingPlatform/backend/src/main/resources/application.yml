@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: dog-walking-platform
+  datasource:
+    url: jdbc:h2:mem:dogwalking;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      encoding: UTF-8
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+server:
+  port: 8082
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: dog-walking-platform-secret-key-2024-super-secure-and-long-enough-for-production
+  expiration: 86400000
+
+logging:
+  level:
+    com.dogwalking: debug

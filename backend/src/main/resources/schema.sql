@@ -3,96 +3,56 @@ CREATE TABLE users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     phone VARCHAR(20) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    name VARCHAR(100) NOT NULL,
-    id_card VARCHAR(20),
-    role VARCHAR(20) DEFAULT 'USER',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 科室表
-CREATE TABLE department (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- 医生表
-CREATE TABLE doctor (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    department_id BIGINT NOT NULL,
-    title VARCHAR(50),
+    nickname VARCHAR(100),
     avatar VARCHAR(255),
-    description TEXT,
+    gender VARCHAR(10),
+    address VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 医生可预约时间表
-CREATE TABLE doctor_schedule (
+-- 订单表
+CREATE TABLE orders (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    doctor_id BIGINT NOT NULL,
-    date DATE NOT NULL,
-    time_slot VARCHAR(20) NOT NULL,
-    max_patients INT DEFAULT 10,
-    booked_count INT DEFAULT 0,
+    publisher_id BIGINT NOT NULL,
+    taker_id BIGINT,
+    pet_name VARCHAR(100) NOT NULL,
+    pet_type VARCHAR(50) NOT NULL,
+    pet_age INT,
+    pet_gender VARCHAR(10),
+    pet_breed VARCHAR(100),
+    pet_weight DECIMAL(5,2),
+    address VARCHAR(255) NOT NULL,
+    walk_date DATE NOT NULL,
+    walk_time VARCHAR(50) NOT NULL,
+    duration INT NOT NULL,
+    reward DECIMAL(10,2) NOT NULL,
+    remark TEXT,
+    status VARCHAR(20) DEFAULT 'PENDING',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 预约表
-CREATE TABLE appointment (
+-- 消息通知表
+CREATE TABLE notifications (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL,
-    doctor_id BIGINT NOT NULL,
-    department_id BIGINT NOT NULL,
-    schedule_id BIGINT NOT NULL,
-    appointment_date DATE NOT NULL,
-    time_slot VARCHAR(20) NOT NULL,
-    status VARCHAR(20) DEFAULT 'PENDING',
-    remark TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 插入测试数据
 -- 默认密码都是 123456 (BCrypt加密后的)
-INSERT INTO users (phone, password, name, id_card, role) VALUES
-('13800138000', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '张三', '110101199001011234', 'USER'),
-('13800138001', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '管理员', '110101198001011234', 'ADMIN');
+INSERT INTO users (phone, password, nickname, gender, address) VALUES
+('13800138000', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '小明', '男', '北京市朝阳区'),
+('13800138001', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '小红', '女', '北京市海淀区'),
+('13800138002', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '小李', '男', '北京市西城区');
 
-INSERT INTO department (name, description) VALUES
-('内科', '内科诊疗，包括心血管、呼吸、消化等疾病'),
-('外科', '外科手术及相关疾病治疗'),
-('儿科', '儿童疾病诊疗'),
-('妇产科', '妇科及产科疾病诊疗'),
-('眼科', '眼科疾病诊疗'),
-('口腔科', '口腔疾病诊疗');
-
-INSERT INTO doctor (name, department_id, title, description) VALUES
-('李医生', 1, '主任医师', '从事内科临床工作20年，擅长心血管疾病诊治'),
-('王医生', 1, '副主任医师', '呼吸系统疾病专家'),
-('张医生', 2, '主任医师', '普外科专家，擅长微创手术'),
-('刘医生', 3, '副主任医师', '儿科常见病、多发病诊治'),
-('陈医生', 4, '主任医师', '妇产科专家'),
-('赵医生', 5, '副主任医师', '眼科疾病诊治'),
-('孙医生', 6, '主任医师', '口腔种植、正畸专家');
-
--- 插入医生排班
-INSERT INTO doctor_schedule (doctor_id, date, time_slot, max_patients, booked_count) VALUES
-(1, DATEADD('DAY', 1, CURRENT_DATE), 'MORNING', 10, 0),
-(1, DATEADD('DAY', 1, CURRENT_DATE), 'AFTERNOON', 8, 0),
-(1, DATEADD('DAY', 2, CURRENT_DATE), 'MORNING', 10, 0),
-(2, DATEADD('DAY', 1, CURRENT_DATE), 'MORNING', 10, 0),
-(2, DATEADD('DAY', 3, CURRENT_DATE), 'AFTERNOON', 8, 0),
-(3, DATEADD('DAY', 1, CURRENT_DATE), 'MORNING', 8, 0),
-(3, DATEADD('DAY', 2, CURRENT_DATE), 'AFTERNOON', 8, 0),
-(4, DATEADD('DAY', 1, CURRENT_DATE), 'MORNING', 12, 0),
-(4, DATEADD('DAY', 4, CURRENT_DATE), 'MORNING', 12, 0),
-(5, DATEADD('DAY', 1, CURRENT_DATE), 'AFTERNOON', 10, 0),
-(6, DATEADD('DAY', 2, CURRENT_DATE), 'MORNING', 10, 0),
-(7, DATEADD('DAY', 1, CURRENT_DATE), 'MORNING', 15, 0),
-(7, DATEADD('DAY', 3, CURRENT_DATE), 'AFTERNOON', 15, 0);
+-- 插入测试订单
+INSERT INTO orders (publisher_id, pet_name, pet_type, pet_age, pet_gender, pet_breed, pet_weight, address, walk_date, walk_time, duration, reward, remark, status) VALUES
+(1, '旺财', '狗', 3, '公', '金毛犬', 25.5, '北京市朝阳区望京SOHO', '2026-05-10', '09:00-10:00', 60, 50.00, '狗狗很温顺，需要牵好绳子', 'PENDING'),
+(1, '咪咪', '猫', 2, '母', '英短蓝猫', 4.5, '北京市朝阳区望京SOHO', '2026-05-11', '14:00-15:00', 60, 30.00, '猫咪比较胆小，需要安静', 'PENDING'),
+(2, '豆豆', '狗', 1, '公', '柯基犬', 12.0, '北京市海淀区中关村', '2026-05-10', '16:00-17:00', 60, 45.00, '精力充沛，需要多跑跑', 'PENDING');

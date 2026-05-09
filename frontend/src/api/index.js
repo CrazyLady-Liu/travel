@@ -31,105 +31,87 @@ export function updateProfile(data) {
   })
 }
 
-export function getDepartments() {
+export function getPendingOrders() {
   return request({
-    url: '/api/department',
+    url: '/api/order/pending',
     method: 'get'
   })
 }
 
-export function getDoctors() {
+export function getMyPublishedOrders() {
   return request({
-    url: '/api/doctor',
+    url: '/api/order/my-published',
     method: 'get'
   })
 }
 
-export function getDoctorsByDepartment(departmentId) {
+export function getMyTakenOrders() {
   return request({
-    url: `/api/doctor/department/${departmentId}`,
+    url: '/api/order/my-taken',
     method: 'get'
   })
 }
 
-export function getDoctorSchedules(doctorId) {
+export function getOrderDetail(id) {
   return request({
-    url: `/api/schedule/doctor/${doctorId}`,
+    url: `/api/order/${id}`,
     method: 'get'
   })
 }
 
-export function createAppointment(data) {
+export function publishOrder(data) {
   return request({
-    url: '/api/appointment',
+    url: '/api/order/publish',
     method: 'post',
     data
   })
 }
 
-export function getMyAppointments() {
+export function takeOrder(id) {
   return request({
-    url: '/api/appointment/my',
+    url: `/api/order/${id}/take`,
+    method: 'post'
+  })
+}
+
+export function completeOrder(id) {
+  return request({
+    url: `/api/order/${id}/complete`,
+    method: 'post'
+  })
+}
+
+export function cancelOrder(id) {
+  return request({
+    url: `/api/order/${id}/cancel`,
+    method: 'post'
+  })
+}
+
+export function getMyNotifications() {
+  return request({
+    url: '/api/notification/my',
     method: 'get'
   })
 }
 
-export function cancelAppointment(id) {
+export function getUnreadCount() {
   return request({
-    url: `/api/appointment/${id}/cancel`,
-    method: 'put'
-  })
-}
-
-export function getAppointmentDetail(id) {
-  return request({
-    url: `/api/appointment/${id}`,
+    url: '/api/notification/unread-count',
     method: 'get'
   })
 }
 
-export function getAllAppointments(params) {
+export function markNotificationRead(id) {
   return request({
-    url: '/api/appointment',
-    method: 'get',
-    params
+    url: `/api/notification/${id}/read`,
+    method: 'post'
   })
 }
 
-export function createDoctor(data) {
+export function markAllNotificationsRead() {
   return request({
-    url: '/api/doctor',
-    method: 'post',
-    data
-  })
-}
-
-export function updateDoctor(id, data) {
-  return request({
-    url: `/api/doctor/${id}`,
-    method: 'put',
-    data
-  })
-}
-
-export function deleteDoctor(id) {
-  return request({
-    url: `/api/doctor/${id}`,
-    method: 'delete'
-  })
-}
-
-export function createSchedule(data) {
-  return request({
-    url: '/api/schedule',
-    method: 'post',
-    data
-  })
-}
-
-export function deleteSchedule(id) {
-  return request({
-    url: `/api/schedule/${id}`,
-    method: 'delete'
+    url: '/api/notification/read-all',
+    method: 'post'
   })
 }

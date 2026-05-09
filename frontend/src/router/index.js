@@ -2,11 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import MainLayout from '@/layout/MainLayout.vue'
 import Login from '@/views/Login.vue'
-import AppointmentCreate from '@/views/AppointmentCreate.vue'
-import AppointmentList from '@/views/AppointmentList.vue'
+import PublishOrder from '@/views/PublishOrder.vue'
+import OrderHall from '@/views/OrderHall.vue'
+import MyOrders from '@/views/MyOrders.vue'
 import Profile from '@/views/Profile.vue'
-import DoctorManage from '@/views/DoctorManage.vue'
-import DataManage from '@/views/DataManage.vue'
+import Notifications from '@/views/Notifications.vue'
 
 const routes = [
   {
@@ -17,37 +17,37 @@ const routes = [
   {
     path: '/',
     component: MainLayout,
-    redirect: '/appointment',
+    redirect: '/hall',
     children: [
       {
-        path: '/appointment',
-        name: 'AppointmentCreate',
-        component: AppointmentCreate,
-        meta: { title: '预约挂号' }
+        path: '/hall',
+        name: 'OrderHall',
+        component: OrderHall,
+        meta: { title: '接单大厅' }
       },
       {
-        path: '/appointments',
-        name: 'AppointmentList',
-        component: AppointmentList,
-        meta: { title: '我的预约' }
+        path: '/publish',
+        name: 'PublishOrder',
+        component: PublishOrder,
+        meta: { title: '发布订单' }
+      },
+      {
+        path: '/my-orders',
+        name: 'MyOrders',
+        component: MyOrders,
+        meta: { title: '我的订单' }
+      },
+      {
+        path: '/notifications',
+        name: 'Notifications',
+        component: Notifications,
+        meta: { title: '消息通知' }
       },
       {
         path: '/profile',
         name: 'Profile',
         component: Profile,
         meta: { title: '个人中心' }
-      },
-      {
-        path: '/doctor-manage',
-        name: 'DoctorManage',
-        component: DoctorManage,
-        meta: { title: '医生管理', admin: true }
-      },
-      {
-        path: '/data-manage',
-        name: 'DataManage',
-        component: DataManage,
-        meta: { title: '数据管理', admin: true }
       }
     ]
   }
@@ -63,8 +63,6 @@ router.beforeEach((to, from, next) => {
 
   if (to.path !== '/login' && !userStore.token) {
     next('/login')
-  } else if (to.meta?.admin && !userStore.isAdmin()) {
-    next('/')
   } else {
     next()
   }

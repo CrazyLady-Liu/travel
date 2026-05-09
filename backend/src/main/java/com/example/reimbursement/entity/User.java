@@ -8,9 +8,10 @@ public class User {
     private Long id;
     private String phone;
     private String password;
-    private String name;
-    private String idCard;
-    private String role;
+    private String nickname;
+    private String avatar;
+    private String gender;
+    private String address;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

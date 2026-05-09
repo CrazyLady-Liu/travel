@@ -11,10 +11,10 @@ public interface UserMapper {
     @Select("SELECT * FROM users WHERE id = #{id}")
     User findById(Long id);
 
-    @Insert("INSERT INTO users (phone, password, name, id_card, role) VALUES (#{phone}, #{password}, #{name}, #{idCard}, #{role})")
+    @Insert("INSERT INTO users (phone, password, nickname, avatar, gender, address) VALUES (#{phone}, #{password}, #{nickname}, #{avatar}, #{gender}, #{address})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(User user);
 
-    @Update("UPDATE users SET name = #{name}, id_card = #{idCard} WHERE id = #{id}")
+    @Update("UPDATE users SET nickname = #{nickname}, avatar = #{avatar}, gender = #{gender}, address = #{address} WHERE id = #{id}")
     int update(User user);
 }
