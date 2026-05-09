@@ -14,4 +14,7 @@ public interface PropertyUserMapper {
 
     @Select("SELECT * FROM property_user WHERE id = #{id}")
     PropertyUser selectById(Long id);
+
+    @Delete("DELETE FROM property_user WHERE username = #{username}")
+    int deleteByUsername(String username);
 }
