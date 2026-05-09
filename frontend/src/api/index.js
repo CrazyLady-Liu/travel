@@ -2,96 +2,60 @@ import request from '@/utils/request'
 
 export function login(data) {
   return request({
-    url: '/api/auth/login',
+    url: '/api/property/login',
     method: 'post',
     data
   })
 }
 
-export function register(data) {
+export function createVisitorRecord(data) {
   return request({
-    url: '/api/auth/register',
+    url: '/api/visitor',
     method: 'post',
     data
   })
 }
 
-export function createOrder(data) {
+export function updateVisitorRecord(id, data) {
   return request({
-    url: '/api/orders',
-    method: 'post',
+    url: `/api/visitor/${id}`,
+    method: 'put',
     data
   })
 }
 
-export function getUserOrders() {
+export function checkOutVisitor(id) {
   return request({
-    url: '/api/orders',
-    method: 'get'
-  })
-}
-
-export function cancelOrder(id) {
-  return request({
-    url: `/api/orders/${id}/cancel`,
+    url: `/api/visitor/${id}/checkout`,
     method: 'post'
   })
 }
 
-export function getMessages() {
+export function deleteVisitorRecord(id) {
   return request({
-    url: '/api/messages',
+    url: `/api/visitor/${id}`,
+    method: 'delete'
+  })
+}
+
+export function getVisitorRecord(id) {
+  return request({
+    url: `/api/visitor/${id}`,
     method: 'get'
   })
 }
 
-export function getUnreadCount() {
+export function getAllVisitorRecords() {
   return request({
-    url: '/api/messages/unread-count',
+    url: '/api/visitor',
     method: 'get'
   })
 }
 
-export function markAsRead(id) {
+export function searchVisitorRecords(params) {
   return request({
-    url: `/api/messages/${id}/read`,
-    method: 'post'
-  })
-}
-
-export function getAllOrders() {
-  return request({
-    url: '/api/orders/admin/all',
-    method: 'get'
-  })
-}
-
-export function updateOrderPrice(id, data) {
-  return request({
-    url: `/api/orders/admin/${id}/price`,
-    method: 'post',
-    data
-  })
-}
-
-export function schedulePickup(id, data) {
-  return request({
-    url: `/api/orders/admin/${id}/pickup`,
-    method: 'post',
-    data
-  })
-}
-
-export function markAsPickedUp(id) {
-  return request({
-    url: `/api/orders/admin/${id}/picked-up`,
-    method: 'post'
-  })
-}
-
-export function completeOrder(id) {
-  return request({
-    url: `/api/orders/admin/${id}/complete`,
-    method: 'post'
+    url: '/api/visitor/search',
+    method: 'get',
+    params
   })
 }

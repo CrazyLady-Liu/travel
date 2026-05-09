@@ -21,7 +21,8 @@ public class JwtUtil {
     private Long expiration;
 
     private SecretKey getSigningKey() {
-        byte[] keyBytes = secret.getBytes();
+        String keyStr = secret.length() >= 32 ? secret : "plush-toy-recycling-secret-key-2024-very-long-and-secure-key";
+        byte[] keyBytes = keyStr.getBytes();
         return Keys.hmacShaKeyFor(keyBytes);
     }
 

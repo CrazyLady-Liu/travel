@@ -1,41 +1,35 @@
-CREATE TABLE IF NOT EXISTS users (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,
+-- 物业用户表
+CREATE TABLE IF NOT EXISTS property_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
+    name VARCHAR(100) NOT NULL,
     phone VARCHAR(20),
-    address VARCHAR(255),
-    role VARCHAR(20) NOT NULL DEFAULT 'USER',
-    create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+    role VARCHAR(50) DEFAULT 'PROPERTY',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS toy_order (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    user_id BIGINT NOT NULL,
-    order_no VARCHAR(50) UNIQUE NOT NULL,
-    toy_name VARCHAR(100) NOT NULL,
-    toy_type VARCHAR(50) NOT NULL,
-    toy_condition VARCHAR(50) NOT NULL,
-    toy_age INT,
-    quantity INT DEFAULT 1,
-    description TEXT,
-    estimated_price DECIMAL(10, 2),
-    final_price DECIMAL(10, 2),
-    status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
-    pickup_address VARCHAR(255),
-    pickup_time DATETIME,
-    contact_name VARCHAR(50),
-    contact_phone VARCHAR(20),
-    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
-    update_time DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
+-- 来访记录表
+CREATE TABLE IF NOT EXISTS visitor_record (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    visitor_name VARCHAR(100) NOT NULL,
+    visitor_phone VARCHAR(20) NOT NULL,
+    visitor_id_card VARCHAR(50),
+    visitor_company VARCHAR(255),
+    visited_person VARCHAR(100) NOT NULL,
+    visited_department VARCHAR(100),
+    visit_reason TEXT NOT NULL,
+    visit_time DATETIME NOT NULL,
+    leave_time DATETIME,
+    status VARCHAR(50) DEFAULT 'VISITING',
+    remark TEXT,
+    created_by BIGINT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS message (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    user_id BIGINT NOT NULL,
-    title VARCHAR(200) NOT NULL,
-    content TEXT NOT NULL,
-    is_read BOOLEAN DEFAULT FALSE,
-    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
-);
+-- 插入测试数据
+INSERT INTO property_user (username, password, name, phone, role) VALUES
+('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '物业管理员', '13800138000', 'ADMIN'),
+('property1', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '物业前台', '13800138001', 'PROPERTY');
