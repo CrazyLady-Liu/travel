@@ -14,7 +14,7 @@ spring:
       mode: always
       schema-locations: classpath:schema.sql
 server:
-  port: 8081
+  port: 8082
 mybatis:
   configuration:
     map-underscore-to-camel-case: true

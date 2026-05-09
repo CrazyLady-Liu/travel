@@ -6,10 +6,11 @@ import java.time.LocalDateTime;
 @Data
 public class User {
     private Long id;
-    private String username;
-    private String password;
     private String phone;
-    private String address;
+    private String password;
+    private String name;
+    private String idCard;
     private String role;
-    private LocalDateTime createTime;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

@@ -4,13 +4,14 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-public class PropertyUser {
+public class Doctor {
     private Long id;
-    private String username;
-    private String password;
     private String name;
-    private String phone;
-    private String role;
+    private Long departmentId;
+    private String title;
+    private String avatar;
+    private String description;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String departmentName;
 }

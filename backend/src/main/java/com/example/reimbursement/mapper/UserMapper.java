@@ -5,13 +5,16 @@ import org.apache.ibatis.annotations.*;
 
 @Mapper
 public interface UserMapper {
-    @Insert("INSERT INTO users (username, password, phone, address, role) VALUES (#{username}, #{password}, #{phone}, #{address}, #{role})")
+    @Select("SELECT * FROM users WHERE phone = #{phone}")
+    User findByPhone(String phone);
+
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    User findById(Long id);
+
+    @Insert("INSERT INTO users (phone, password, name, id_card, role) VALUES (#{phone}, #{password}, #{name}, #{idCard}, #{role})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(User user);
 
-    @Select("SELECT * FROM users WHERE username = #{username}")
-    User selectByUsername(String username);
-
-    @Select("SELECT * FROM users WHERE id = #{id}")
-    User selectById(Long id);
+    @Update("UPDATE users SET name = #{name}, id_card = #{idCard} WHERE id = #{id}")
+    int update(User user);
 }
