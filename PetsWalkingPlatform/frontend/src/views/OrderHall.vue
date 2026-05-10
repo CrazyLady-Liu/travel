@@ -23,7 +23,11 @@
               <div class="order-header">
                 <div class="pet-info">
                   <div class="pet-avatar" :style="{ background: getPetColor(order.petType) }">
-                    <el-icon :size="32" color="#fff">{{ getPetIcon(order.petType) }}</el-icon>
+                    <el-icon :size="32" color="#fff">
+                      <Guide v-if="order.petType === '狗'" />
+                      <Position v-else-if="order.petType === '猫' || order.petType === '猫咪'" />
+                      <UserFilled v-else />
+                    </el-icon>
                   </div>
                   <div class="pet-details">
                     <h3>{{ order.petName }}</h3>
@@ -83,7 +87,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, h } from 'vue'
+import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getPendingOrders, takeOrder } from '@/api'
 import { useRouter } from 'vue-router'
@@ -103,11 +107,7 @@ const getPetColor = (type) => {
   return colors[type] || 'linear-gradient(135deg, #90caf9 0%, #42a5f5 100%)'
 }
 
-const getPetIcon = (type) => {
-  if (type === '狗') return h(Guide)
-  if (type === '猫' || type === '猫咪') return h(Position)
-  return h(UserFilled)
-}
+
 
 const loadOrders = async () => {
   loading.value = true
